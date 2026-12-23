@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Long, thin flowing black string with a gentle loop -->
+  <path
+    d="M 248.5 268.4 C 238 316, 280 344, 266 378 C 256 402.3, 224 400, 226 378 C 228 356, 262 362, 252 406 C 242 450, 198 462, 174 488"
+    stroke="#111111"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+
+  <!-- Single flat-color balloon flying upward-right -->
+  <g transform="translate(278 150) rotate(14)">
+    <path d="M -9.5 104 L 9.5 104 L 16.5 121 C 17.5 123.5, 15.2 126, 12.2 126 L -12.2 126 C -15.2 126, -17.5 123.5, -16.5 121 Z" fill="#F54634"/>
+    <path d="M 0 -124 C 66 -124, 114 -76, 114 -14 C 114 48, 58 96, 13 108 C 4.5 110.2, -4.5 110.2, -13 108 C -58 96, -114 48, -114 -14 C -114 -76, -66 -124, 0 -124 Z" fill="#F54634"/>
+  </g>
+</svg>

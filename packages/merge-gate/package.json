@@ -1,0 +1,50 @@
+{
+  "name": "@bloupdev/merge-gate",
+  "version": "0.1.0",
+  "description": "Trait-driven auto-merge gate, dependency policy engine, and PR stage validation for @bloupdev/core.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilouli/bloup.git",
+    "directory": "packages/merge-gate"
+  },
+  "homepage": "https://github.com/danilouli/bloup/tree/main/packages/merge-gate#readme",
+  "bugs": {
+    "url": "https://github.com/danilouli/bloup/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bloup",
+    "merge-gate",
+    "auto-merge",
+    "architecture",
+    "verification",
+    "guardrails"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./test-trace": "./dist/testTrace.js",
+    "./timeout-reporter": "./dist/timeoutReporter.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@bloupdev/core": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

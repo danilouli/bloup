@@ -1,0 +1,7 @@
+scenarios:
+  - id: entity-types-01
+    title: generation is deterministic and check mode detects drift without writing
+    then: The first generation writes the typing, the second writes nothing, check mode reports no drift until the schema changes, and then check mode reports the typing stale without rewriting it.
+  - id: entity-types-02
+    title: validates every schema before writing any generated typing
+    then: An invalid schema rejects with Invalid JSON, and neither the valid nor the invalid entity receives a typing file.

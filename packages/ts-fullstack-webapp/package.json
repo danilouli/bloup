@@ -1,0 +1,59 @@
+{
+  "name": "@bloupdev/ts-fullstack-webapp",
+  "version": "0.1.0",
+  "description": "Layered fullstack TypeScript architecture recipe for @bloupdev/core (frontend-framework agnostic).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilouli/bloup.git",
+    "directory": "packages/ts-fullstack-webapp"
+  },
+  "homepage": "https://github.com/danilouli/bloup/tree/main/packages/ts-fullstack-webapp#readme",
+  "bugs": {
+    "url": "https://github.com/danilouli/bloup/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bloup",
+    "typescript",
+    "fullstack",
+    "architecture",
+    "verification"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./eslint": {
+      "types": "./eslint.d.ts",
+      "default": "./eslint.js"
+    }
+  },
+  "files": [
+    "dist",
+    "eslint.js",
+    "eslint.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@bloupdev/core": "^0.1.0"
+  },
+  "dependencies": {
+    "@bloupdev/ts-recommended": "^0.1.0",
+    "ajv": "^8.20.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

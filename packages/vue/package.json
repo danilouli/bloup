@@ -1,0 +1,52 @@
+{
+  "name": "@bloupdev/vue",
+  "version": "0.1.0",
+  "description": "Composable Vue and Pinia traits, bonds, visibility checks, integration, and mutation testing for @bloupdev/core.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilouli/bloup.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/danilouli/bloup/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/danilouli/bloup/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bloup",
+    "vue",
+    "pinia",
+    "architecture",
+    "verification"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@bloupdev/core": "^0.1.0"
+  },
+  "dependencies": {
+    "@bloupdev/ts-recommended": "^0.1.0",
+    "@vue/compiler-sfc": "^3.5.45",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

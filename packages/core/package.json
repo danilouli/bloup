@@ -1,0 +1,52 @@
+{
+  "name": "@bloupdev/core",
+  "version": "0.1.0",
+  "description": "Language-agnostic architecture verification engine built around atoms, traits, and scopes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilouli/bloup.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/danilouli/bloup/tree/main/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/danilouli/bloup/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "architecture",
+    "verification",
+    "linter",
+    "atoms",
+    "traits",
+    "scopes",
+    "bloup"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "bloup": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "ignore": "^7.0.14"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

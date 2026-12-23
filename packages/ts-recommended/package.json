@@ -1,0 +1,61 @@
+{
+  "name": "@bloupdev/ts-recommended",
+  "version": "0.1.0",
+  "description": "Lightweight pure-TypeScript atomic architecture recipe for @bloupdev/core.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danilouli/bloup.git",
+    "directory": "packages/ts-recommended"
+  },
+  "homepage": "https://github.com/danilouli/bloup/tree/main/packages/ts-recommended#readme",
+  "bugs": {
+    "url": "https://github.com/danilouli/bloup/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "bloup",
+    "typescript",
+    "architecture",
+    "verification",
+    "mutation-testing"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./eslint": {
+      "types": "./eslint.d.ts",
+      "default": "./eslint.js"
+    }
+  },
+  "bin": {
+    "bloup-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "eslint.js",
+    "eslint.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@bloupdev/core": "^0.1.0"
+  },
+  "dependencies": {
+    "@fallow-cli/fallow-node": "^3.38.1",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "bloup",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @bloupdev/core && npm run build -w @bloupdev/ts-recommended && npm run build -w @bloupdev/vue && npm run build -w @bloupdev/ts-fullstack-webapp && npm run build -w @bloupdev/ts-fullstack-webapp-nuxt && npm run build -w @bloupdev/merge-gate",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test 'packages/*/src/**/*.unit.test.ts' 'packages/*/src/*.unit.test.ts' 'packages/*/src/**/unit.test.ts' 'packages/*/src/**/int.test.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3"
+  }
+}
