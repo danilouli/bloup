@@ -7,14 +7,15 @@ description: Places code in the Bloup atomic architecture, including package fam
 
 Where code goes is by **package family**. [references/families.md](references/families.md) describes each family: what it is for, what belongs and what does not, an example, how it is tested, and its neighbours. [references/layout.md](references/layout.md) is the family table, the closure / reachable / connector rules, and the atom and domain structure. [references/method.md](references/method.md) explains why. [../bloup-validation/references/checks.md](../bloup-validation/references/checks.md) names one owner for every checked rule. Layout and checks win over method.
 
-## Core and recipe
+## Core and recipes
 
-Two apex packages sit outside the workspaces. They do not follow the family table, and neither carries it.
+The Bloup engine and recipes are installed as npm packages under `@bloupdev/*`. They do not follow the family table, and none of them carries it.
 
-| Layer | Path | Knows |
+| Layer | Package | Knows |
 | --- | --- | --- |
-| Core | `packages/bca` | Atoms, scopes, traits, the scan, and the runner. `bloup check` is `traits`, `scopes`, or `all`. |
-| Recipe | `packages/bca-recipes` | The shape traits, bonds, quality, integration, and the ESLint config (`packages/bca-recipes/eslint.js`). The first recipe is `ts-recommended`. |
+| Core | `@bloupdev/core` | Atoms, scopes, traits, the scan, and the runner. `bloup check` is `traits`, `scopes`, or `all`. |
+| Recipes | `@bloupdev/ts-recommended`, `@bloupdev/vue`, `@bloupdev/ts-fullstack-webapp`, `@bloupdev/ts-fullstack-webapp-nuxt` | Shape traits, bonds, quality, integration, mutation, and ESLint presets (`@bloupdev/ts-recommended/eslint`, `@bloupdev/ts-fullstack-webapp/eslint`). |
+| Merge gate | `@bloupdev/merge-gate` | Trait-driven auto-merge (`critical` trait), language-agnostic package policy, PR stage checks, and test-first / test-lock verification. |
 
 The application wires them: `.bloup/traits` and the root `bloup.scope.ts`. Family direction is Enola's, in `enola/constraints/dependencies.yaml`.
 

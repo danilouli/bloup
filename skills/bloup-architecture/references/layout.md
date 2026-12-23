@@ -9,7 +9,7 @@ The target layout. The diagrams illustrate it, and they still draw the retired s
 
 ## Package families
 
-Every workspace is `packages/<family>/<name>/`, except the four core packages at `packages/core/<part>/`. `packages/bca` and `packages/bca-recipes` are apex packages outside the workspaces. Family direction is enforced by `enola/constraints/dependencies.yaml` through the blocking `enola constraints` step. The recipe and bloup do not carry this table.
+Every workspace is `packages/<family>/<name>/`, except the four core packages at `packages/core/<part>/`. `@bloupdev/core` and the `@bloupdev/*` recipes are installed as devDependencies rather than app workspaces. Family direction is enforced by `enola/constraints/dependencies.yaml` through the blocking `enola constraints` step. The recipes and `@bloupdev/core` do not carry this table.
 
 | Family | Path | Lock | Imports at runtime |
 | --- | --- | --- | --- |
@@ -52,8 +52,6 @@ whitelist.json            # package policy
 bloup.scope.ts            # root scope
 enola/constraints/dependencies.yaml
 packages/
-  bca/                    # core, outside the workspaces
-  bca-recipes/            # recipe, outside the workspaces
   core/{domain,usages,utils,extensions}/
   libs/<name>/
   drivers/<name>/         # technical libs, no secrets

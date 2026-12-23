@@ -1,6 +1,6 @@
 # Package families
 
-What each family is for. [layout.md](layout.md) holds the family table (path, lock, imports) and the cross-cutting rules; this file does not repeat them. Family direction is enforced by `enola/constraints/dependencies.yaml` through the blocking `enola constraints` step. The recipe (`packages/bca-recipes`) and bloup (`packages/bca`) do not carry the family table. The packages a project actually has are listed in its own memory, not here.
+What each family is for. [layout.md](layout.md) holds the family table (path, lock, imports) and the cross-cutting rules; this file does not repeat them. Family direction is enforced by `enola/constraints/dependencies.yaml` through the blocking `enola constraints` step. The `@bloupdev/*` recipes and `@bloupdev/core` do not carry the family table. The packages a project actually has are listed in its own memory, not here.
 
 ## Choosing a family
 

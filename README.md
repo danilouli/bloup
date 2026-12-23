@@ -22,8 +22,18 @@ Hard deterministic architecture verification for codebases built around **atoms*
 ```bash
 npm install
 npm run build
+npm run typecheck
 npm test
 ```
+
+## Publishing
+
+```bash
+npm run publish:dry-run
+npm run publish:packages
+```
+
+`scripts/publish.mjs` builds all 6 packages in dependency order, skips versions already published on npm, and publishes the rest with `--access public`.
 
 ## License
 

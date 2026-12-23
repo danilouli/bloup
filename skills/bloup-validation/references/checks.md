@@ -4,9 +4,10 @@ Every rule in this file has one owner. Skills link here and do not repeat this t
 Workflow numbers live in `bloup.config.json`. Quality limits live in `.bloup/traits/config.json`.
 This file names the setting and does not copy its value.
 
-The core (`packages/bca`) knows atoms, scopes, traits, the scan, and the runner.
-The recipe (`packages/bca-recipes`) supplies the shape traits, bonds, quality, integration, and the ESLint config.
-The recipe and bloup do not carry the family table.
+The core (`@bloupdev/core`) knows atoms, scopes, traits, the scan, and the runner.
+The recipes (`@bloupdev/ts-recommended`, `@bloupdev/vue`, `@bloupdev/ts-fullstack-webapp`, `@bloupdev/ts-fullstack-webapp-nuxt`) supply the shape traits, bonds, quality, integration, mutation, and ESLint presets.
+`@bloupdev/merge-gate` supplies the trait-driven auto-merge gate (`critical` trait), dependency policy engine, and PR stage checks.
+The recipes and `@bloupdev/core` do not carry the family table.
 
 `atom-shapes.json`, the structure grammar, and the presets are retired.
 `@bloup/architecture-rulesets` is retired. Do not re-add those checks.
@@ -23,7 +24,7 @@ The `check-structure` command and the `check:quality` command are retired with t
 | Integration coverage. The `int-coverage` step is retired. | `npm run bloup:integration` (atoms and bonds). Validate runs it as `recipe integration` |
 | Mutation | The kept mutation guard: `npm run check:mutations` and the `mutation proof and replay` step. Recipe proofs use the same proof shape and are replayable by that guard |
 | Complexity, size, and duplication | fallow, through `bloup:quality`. The `check:quality` command is retired |
-| maxParams, eval, code generation, builtin overrides, forbidden modules | The recipe ESLint config, `packages/bca-recipes/eslint.js`, applied from `eslint.config.js` |
+| maxParams, eval, code generation, builtin overrides, forbidden modules | The recipe ESLint config, `@bloupdev/ts-recommended/eslint` (and `@bloupdev/ts-fullstack-webapp/eslint`), applied from `eslint.config.js` |
 | Barrel, protected capability import, reserved literals, env allowlist, capability globals, capability core imports | App ESLint overrides in `eslint.config.js` |
 | Family direction, closure, and connector. The `closure` and `connector` steps are retired. | Enola constraints in `enola/constraints/dependencies.yaml`, the blocking `enola constraints` step (`npm run report:enola -- <base>`) |
 | Injection types. The `usage-injections` step is retired. | The root scope's `injectionsArePorts` |
@@ -107,7 +108,7 @@ Source of truth for the gate is `protectedPaths` in `bloup.config.json`. CI labe
 
 | Area | Examples |
 | --- | --- |
-| Architecture rules | `packages/guards/**` (locked); `packages/**/ruleset.json` (add-only, data for a follow-up); `packages/bca/**` and `packages/bca-recipes/**` (locked apex); root tsconfig, package.json, turbo, lint base configs; `packages/{capabilities,drivers,connectors}/**`; `core/extensions/**` (reachable); `.bloup/traits/**` and `**/bloup.scope.ts`. The `atom-shapes` registry and the structure grammar are retired |
+| Architecture rules | `packages/guards/**` (locked); `packages/**/ruleset.json` (add-only, data for a follow-up); root tsconfig, package.json, turbo, lint base configs; `packages/{capabilities,drivers,connectors}/**`; `core/extensions/**` (reachable); `.bloup/traits/**` and `**/bloup.scope.ts`. The `atom-shapes` registry and the structure grammar are retired |
 | Quality gates | Limits in `.bloup/traits/config.json`; proofs `test-first.json`, `mutation-proof.json`. An agent never edits a limit or a proof |
 | Dependency policy | `whitelist.json` (locked); a capability-only / connector-only version bump needs an accept |
 | Agent instructions | `AGENTS.md`; architecture and validation skills; selected memory files |
@@ -144,7 +145,7 @@ TypeScript. An API package and a Nuxt app are still those families. The preset t
 
 ## Packages
 
-- npm workspaces under `packages/<family>/…`. `packages/bca` and `packages/bca-recipes` are outside the workspaces. Turborepo runs the workspaces.
+- npm workspaces under `packages/<family>/…`. Turborepo runs the workspaces.
 - A package is allowed when its first published version is at least `minAgeDays` old and the version is stable. Nightly, canary, next, alpha, beta, and rc are refused.
 - `whitelist.json` holds three lists. `blacklist` is always refused. `exceptionsList` skips the age and stability checks. Secret-bearing SDKs install only inside connectors / capabilities as the policy allows, and a version change cannot auto-merge. An entry ending in `/*` covers a whole scope.
 - Checked by the package-policy gate (`npm run check:packages`, `npm run check:whitelist`).

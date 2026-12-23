@@ -22,11 +22,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run typecheck
       - run: npm test
       - name: Publish @bloupdev packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          for pkg in @bloupdev/core @bloupdev/ts-recommended @bloupdev/vue @bloupdev/ts-fullstack-webapp @bloupdev/ts-fullstack-webapp-nuxt @bloupdev/merge-gate; do
-            npm publish -w "$pkg" --access public --provenance
-          done
+        run: node scripts/publish.mjs --provenance

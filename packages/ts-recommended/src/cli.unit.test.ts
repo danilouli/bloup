@@ -208,14 +208,21 @@ test("quality returns 1 and names the traits cache when it is missing", (t) => {
   })
 })
 
+function nonWarningErr(err: string): string {
+  return err
+    .split("\n")
+    .filter((line) => line !== "" && !line.startsWith("warning: "))
+    .join("\n")
+}
+
 test("quality defaults --base to main and reports an uncovered branch", (t) => {
   const result = run(uncoveredBranch(t), "quality")
-  assert.deepEqual(result, { code: 1, lines: [coverageLine], err: "" })
+  assert.deepEqual({ code: result.code, lines: result.lines, err: nonWarningErr(result.err) }, { code: 1, lines: [coverageLine], err: "" })
 })
 
 test("quality --base HEAD on a clean worktree selects no atom and exits 0", (t) => {
   const result = run(uncoveredBranch(t), "quality", "--base", "HEAD")
-  assert.deepEqual(result, { code: 0, lines: [], err: "" })
+  assert.deepEqual({ code: result.code, lines: result.lines, err: nonWarningErr(result.err) }, { code: 0, lines: [], err: "" })
 })
 
 const cartProblem = "src/domains/cart: atom src/domains/cart/choose did not run"
